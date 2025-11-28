@@ -19,7 +19,7 @@ class MallBillingStrategy implements BillingStrategy{
         const type = vehicle["type"];
         if (type in this.costMap){            
             const value = this.costMap[type]
-            return time*value;
+            return Math.ceil(time)*value;
         }
         return 0;        
     }
