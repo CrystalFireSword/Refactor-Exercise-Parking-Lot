@@ -10,6 +10,7 @@ class ParkingTicket{
     }
     generateParkingTicket(){
         return `
+        PARKING TICKET:
         Entry Time : ${this.entryTime}
         VIN: ${this.vehicle["vin"]}
         Spot Number: ${this.spotNumber}

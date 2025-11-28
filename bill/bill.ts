@@ -10,7 +10,7 @@ class Bill {
     private hours: number;
     private fees: number;
     constructor(vehicle: Vehicle, exitTime: Date, billingStrategy: BillingStrategy) {
-        this.parkingTicket = vehicle.getLatestParkingTicket();
+        this.parkingTicket = vehicle.getParkingTicket();
         this.exitTime = exitTime;
         const { totalTime, seconds, minutes, hours } = this.getTotalTime(this.parkingTicket["entryTime"], this.exitTime)
         this.totalTime = totalTime;
@@ -21,6 +21,7 @@ class Bill {
     }
     generateBill() {
         return `
+        PARKING CHARGE BILL:
         Entry Time : ${this.parkingTicket["entryTime"]}
         VIN: ${this.parkingTicket["vehicle"]["vin"]}
         Total Time: ${this.hours}:${this.minutes}:${this.seconds}

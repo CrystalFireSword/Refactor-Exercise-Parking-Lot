@@ -1,20 +1,24 @@
 import ParkingTicket from "../parkingTicket/parkingTicket.js";
 import { VehicleType } from "./vehicleType.js";
+import { ErrorEnums } from "../validation/errorEnums.js";
+
 abstract class Vehicle{
     public vin:string;
-    public parkingTickets:ParkingTicket[];
+    private parkingTicket:ParkingTicket|null;
     public type:VehicleType;
     constructor(vin:string, type: VehicleType){
         this.vin = vin;
-        this.parkingTickets = [];
+        this.parkingTicket = null;
         this.type = type;
     }
-    getLatestParkingTicket():ParkingTicket{
-        const lastEle = this.parkingTickets.at(-1)
-        if (lastEle == undefined){
-            throw "Parking ticket not found"
+    getParkingTicket():ParkingTicket{
+        if (this.parkingTicket == null){
+            throw ErrorEnums.PARKING_TICKET_NOT_FOUND;
         }
-        return lastEle;
+        return this.parkingTicket;
+    }
+    setParkingTicket(parkingTicket:ParkingTicket){
+        this.parkingTicket = parkingTicket;
     }
 }
 
