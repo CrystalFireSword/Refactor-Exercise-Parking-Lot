@@ -1,6 +1,7 @@
 export enum ErrorEnums{
     PARKING_TICKET_NOT_FOUND = "Vehicle does not have a parking ticket",
     VEHICLE_NOT_FOUND = "The user's vehicle was not found in the parking lot of the given type.",
-    NO_EMPTY_SLOTS = "There are no slots available for parking the user's vehicle, please try again later."
+    NO_EMPTY_SLOTS = "There are no slots available for parking the user's vehicle, please try again later.",
+    VEHICLE_TYPE_NOT_FOUND = "The parking lot does not have a parking space for the user's vehicle type",
 
 }

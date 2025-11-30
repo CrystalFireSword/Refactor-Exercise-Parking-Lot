@@ -1,7 +1,7 @@
 import Vehicle from "../vehicles/Vehicle.js";
 import type BillingStrategy from "./billingStrategy.js";
 import { VehicleType } from "../vehicles/vehicleType.js";
-import Motorcycle from "../vehicles/Motorcycle.js";
+
 
 class MallBillingStrategy implements BillingStrategy{
     private costMap: Record<VehicleType, number>;
@@ -25,6 +25,6 @@ class MallBillingStrategy implements BillingStrategy{
     }
 }
 const mall:MallBillingStrategy = new MallBillingStrategy();
-console.log(mall.calculateFee(1.5, new Motorcycle("iytit")));
+console.log(mall.calculateFee(1.5, new Vehicle("iytit", VehicleType.MOTORCYCLE)));
 
 export default MallBillingStrategy;

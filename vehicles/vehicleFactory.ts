@@ -1,20 +1,15 @@
-import Bus from "./Bus.js";
-import Car from "./Car.js";
-import Motorcycle from "./Motorcycle.js";
-import Scooter from "./Scooter.js";
-import SUV from "./SUV.js";
-import Truck from "./Truck.js";
+import Vehicle from "./Vehicle.js";
 import { VehicleType } from "./vehicleType.js";
 
 export default class VehicleFactory{
     createVehicle(vin: string, type:string){
         switch(type){
-        case(VehicleType.BUS): return new Bus(vin);
-        case(VehicleType.CAR): return new Car(vin);
-        case(VehicleType.TRUCK): return new Truck(vin);
-        case(VehicleType.MOTORCYCLE): return new Motorcycle(vin);
-        case(VehicleType.SCOOTER): return new Scooter(vin);
-        case(VehicleType.SUV): return new SUV(vin);
+        case(VehicleType.BUS): return new Vehicle(vin, VehicleType.BUS);
+        case(VehicleType.CAR): return new Vehicle(vin, VehicleType.CAR);
+        case(VehicleType.TRUCK): return new Vehicle(vin, VehicleType.TRUCK);
+        case(VehicleType.MOTORCYCLE): return new Vehicle(vin, VehicleType.MOTORCYCLE);
+        case(VehicleType.SCOOTER): return new Vehicle(vin, VehicleType.SCOOTER);
+        case(VehicleType.SUV): return new Vehicle(vin, VehicleType.SUV);
         default: throw "Vehicle type not found"
         }
     }
