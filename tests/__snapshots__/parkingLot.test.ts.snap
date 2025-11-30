@@ -1,0 +1,20 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`testParkingLotSystem should park a car and return parking ticket 1`] = `
+"
+        PARKING TICKET:
+        Entry Time : <TIMESTAMP>
+        VIN: V1
+        Spot Number: 1
+        "
+`;
+
+exports[`testParkingLotSystem should unpark a car and return bill 1`] = `
+"
+        PARKING CHARGE BILL:
+        Entry Time : <TIMESTAMP>
+        VIN: V1
+        Total Time: 0:0:0
+        Fees: 20        
+        "
+`;
