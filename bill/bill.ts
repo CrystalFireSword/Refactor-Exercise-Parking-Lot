@@ -17,7 +17,7 @@ class Bill {
         this.seconds = seconds
         this.minutes = minutes
         this.hours = hours
-        this.fees = billingStrategy.calculateFee(this.totalTime / 3600000, vehicle);
+        this.fees = billingStrategy.calculateFee(this.totalTime / 3600000, vehicle); // passing the time in hours
     }
     generateBill() {
         return `
