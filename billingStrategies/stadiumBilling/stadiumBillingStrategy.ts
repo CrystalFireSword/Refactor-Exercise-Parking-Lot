@@ -1,7 +1,6 @@
 import Vehicle from "../../vehicles/Vehicle.js";
 import BillingStrategy from "../billingStrategy.js";
 import { ErrorEnums } from "../../validation/errorEnums.js";
-import { VehicleType } from "../../vehicles/vehicleType.js";
 import { stadiumCostMap } from "./stadiumBillingConfig.js";
 import type { FeeConditions } from "../feeConditions.js";
 import { IntervalType } from "../intervalTypeEnum.js";
@@ -13,8 +12,7 @@ class StadiumBillingStrategy extends BillingStrategy {
         try {
             super.validateTime(time)
             const type = vehicle["type"];
-            const record = super.findFeeInterval(time, type);
-            // console.log(record)
+            const record = super.findRecordForInterval(time, type);
             if (record === undefined) {
                 throw new Error(ErrorEnums.INTERVAL_TYPE_NOT_FOUND)
             }
@@ -36,7 +34,5 @@ class StadiumBillingStrategy extends BillingStrategy {
         throw new Error(ErrorEnums.INTERVAL_TYPE_NOT_FOUND)
     }
 }
-const stadium: StadiumBillingStrategy = new StadiumBillingStrategy();
-// console.log(stadium.calculateFee(12, new Vehicle("iytit", VehicleType.MOTORCYCLE)))
 
 export default StadiumBillingStrategy;

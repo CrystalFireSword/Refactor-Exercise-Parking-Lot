@@ -14,6 +14,7 @@ export default class ParkingLotSystem {
     public setBillingStrategy(billingStrategy: any) {
         this.billingStrategy = billingStrategy;
     }
+
     public parkVehicle(vin: any, type: string) {
         const parkingTicket = this.parkingLayout.parkVehicle(vin, type);
         return parkingTicket;
@@ -24,3 +25,4 @@ export default class ParkingLotSystem {
         return bill.generateBill()
     }
 }
+

@@ -3,6 +3,10 @@ import { ErrorEnums } from "../validation/errorEnums.js";
 import Vehicle from "../vehicles/Vehicle.js";
 
 export class VehicleManager {
+    /*
+        Vehicle Manager stores the layout of the parking lot, manages the available and taken slots
+        for a given type of vehicle.
+    */
     private available: number[]
     private parked: Record<string, Vehicle>
     constructor(maxVehicles: number) {

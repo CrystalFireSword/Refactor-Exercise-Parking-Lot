@@ -13,6 +13,7 @@ abstract class ParkingLayout {
         this.availabilityManager = availabilityManager        
         this.vehicleFactory = new VehicleFactory
     }
+
     parkVehicle(vin: string, type: string): string {
         try {
             const vehicle = this.vehicleFactory.createVehicle(vin, type);
@@ -22,8 +23,8 @@ abstract class ParkingLayout {
         catch (error) {
             throw error
         }
-
     }
+
     unparkVehicle(vin: string, type: VehicleType){
         try {
             const vehicleManager = this.getVehicleManager(type);
@@ -34,6 +35,7 @@ abstract class ParkingLayout {
             throw e;
         }
     }
+
     private getVehicleManager(vehicleType: VehicleType): VehicleManager {
         const vehicleCategory = typeToCategoryMap[vehicleType]
         const vehicleManager = this.availabilityManager[vehicleCategory]

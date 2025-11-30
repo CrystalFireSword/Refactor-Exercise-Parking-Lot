@@ -11,7 +11,13 @@ export default abstract class BillingStrategy {
         this.costMap = costMap;
     }
     abstract calculateFee(time: number, vehicle: Vehicle): number
-    protected findFeeInterval(time: number, type: VehicleType) {
+    protected findRecordForInterval(time: number, type: VehicleType) {
+        /*
+        The attribute costMap contains various records with vehicle category keys,
+        and fee conditions - interval, fee, type of interval (hourly, daily, flat price, etc).
+        This function returns the FeeCondition corresponding to the given time and vehicle, 
+        which is used for further calculation.
+        */
         // time in hours
         const records = this.costMap[typeToCategoryMap[type]]
         if (records === undefined) {
@@ -24,6 +30,10 @@ export default abstract class BillingStrategy {
     }
 
     protected calculateTimeBasedFee(record: FeeConditions, time: number): number {
+        /*
+        Calculates billing fee based on the type of time interval for
+        fee calculation - flat, hourly, daily, etc.
+        */
         if (record.type == IntervalType.FLAT) {
             return record.fee;
         }
