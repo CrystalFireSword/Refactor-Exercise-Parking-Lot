@@ -1,4 +1,3 @@
-import TwoWheeler from "./TwoWheeler.js";
 import { VehicleType } from "./vehicleType.js";
 
 export const VehicleCategory = {
