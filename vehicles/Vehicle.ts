@@ -13,7 +13,7 @@ class Vehicle{
     }
     getParkingTicket():ParkingTicket{
         if (this.parkingTicket == null){
-            throw ErrorEnums.PARKING_TICKET_NOT_FOUND;
+            throw new Error(ErrorEnums.PARKING_TICKET_NOT_FOUND);
         }
         return this.parkingTicket;
     }
