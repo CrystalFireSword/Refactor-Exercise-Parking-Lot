@@ -4,5 +4,6 @@ export enum ErrorEnums{
     NO_EMPTY_SLOTS = "There are no slots available for parking the user's vehicle, please try again later.",
     VEHICLE_TYPE_NOT_FOUND = "The parking lot does not have a parking space for the user's vehicle type",
     INTERVAL_TYPE_NOT_FOUND = "The given interval type (hourly, daily...) for the vehicle's fare calculation was not found ",
-    INVALID_TIME_ERROR = "Parking time interval should be >=0"
+    INVALID_TIME_ERROR = "Parking time interval should be >=0",
+    DUPLICATE_VIN = "Cannot park vehicle as the vehicle is already parked. Please unpark the vehicle before parking again"    
 }
