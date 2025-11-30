@@ -5,7 +5,7 @@ import { ErrorEnums } from "../validation/errorEnums.js";
 
 describe("testParkVehicle", () => {
 
-    it("should park a bus and return parking parkingTicket", () => {
+    it("should park a bus and return parking ticket", () => {
         const mall = new MallParkingLayout();
         const manager = mall.availabilityManager[VehicleCategory.HEAVY_VEHICLE]!;
         const before = manager["available"].length;
@@ -16,7 +16,7 @@ describe("testParkVehicle", () => {
         expect(manager["available"].length).toBe(before - 1);
     });
 
-    it("should park a truck and return parking parkingTicket", () => {
+    it("should park a truck and return parking ticket", () => {
         const mall = new MallParkingLayout();
         const manager = mall.availabilityManager[VehicleCategory.HEAVY_VEHICLE]!;
         const before = manager["available"].length;
@@ -27,7 +27,7 @@ describe("testParkVehicle", () => {
         expect(manager["available"].length).toBe(before - 1);
     });
 
-    it("should park a car and return parking parkingTicket", () => {
+    it("should park a car and return parking ticket", () => {
         const mall = new MallParkingLayout();
         const manager = mall.availabilityManager[VehicleCategory.FOUR_WHEELER]!;
         const before = manager["available"].length;
@@ -38,7 +38,7 @@ describe("testParkVehicle", () => {
         expect(manager["available"].length).toBe(before - 1);
     });
 
-    it("should park an suv and return parking parkingTicket", () => {
+    it("should park an suv and return parking ticket", () => {
         const mall = new MallParkingLayout();
         const manager = mall.availabilityManager[VehicleCategory.FOUR_WHEELER]!;
         const before = manager["available"].length;
@@ -49,7 +49,7 @@ describe("testParkVehicle", () => {
         expect(manager["available"].length).toBe(before - 1);
     });
 
-    it("should park a motorcycle and return parking parkingTicket", () => {
+    it("should park a motorcycle and return parking ticket", () => {
         const mall = new MallParkingLayout();
         const manager = mall.availabilityManager[VehicleCategory.TWO_WHEELER]!;
         const before = manager["available"].length;
@@ -61,7 +61,7 @@ describe("testParkVehicle", () => {
         expect(manager["available"].length).toBe(before - 1);
     });
 
-    it("should park a scooter and return parking parkingTicket", () => {
+    it("should park a scooter and return parking ticket", () => {
         const mall = new MallParkingLayout();
         const manager = mall.availabilityManager[VehicleCategory.TWO_WHEELER]!;
         const before = manager["available"].length;
