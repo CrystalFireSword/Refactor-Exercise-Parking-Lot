@@ -1,7 +1,6 @@
 import Vehicle from "../../vehicles/Vehicle.js";
 import BillingStrategy from "../billingStrategy.js";
 import { ErrorEnums } from "../../validation/errorEnums.js";
-import { VehicleType } from "../../vehicles/vehicleType.js";
 import { airportCostMap } from "./airportBillingConfig.js";
 
 class AirportBillingStrategy extends BillingStrategy {
@@ -12,7 +11,7 @@ class AirportBillingStrategy extends BillingStrategy {
         try {
             super.validateTime(time)
             const type = vehicle["type"];
-            const record = super.findFeeInterval(time, type)
+            const record = super.findRecordForInterval(time, type)
             if (record === undefined) {
                 throw new Error(ErrorEnums.INTERVAL_TYPE_NOT_FOUND)
             }
@@ -23,7 +22,5 @@ class AirportBillingStrategy extends BillingStrategy {
         }
     }
 }
-const airport: AirportBillingStrategy = new AirportBillingStrategy();
-// console.log(airport.calculateFee(0.5, new Vehicle("iytit", VehicleType.MOTORCYCLE)))
 
 export default AirportBillingStrategy;
