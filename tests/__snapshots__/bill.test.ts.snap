@@ -1,0 +1,11 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`billTester should generate a bill for the given vehicle, exit time and billing strategy 1`] = `
+"
+        PARKING CHARGE BILL:
+        Entry Time : Mon Jan 01 2001 15:30:00 GMT+0530 (India Standard Time)
+        VIN: V1
+        Total Time: 0:0:5
+        Fees: 20        
+        "
+`;
